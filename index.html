@@ -95,6 +95,24 @@ html:not([data-theme="light"]){background:#080a0d}
   .window .titlebar,.window .tabs{background:var(--rail)}
 }
 </style>
+<style id="desk-scene-style">
+.intro-with-desk{display:grid;gap:clamp(1.15rem,3.2vw,2.4rem)}
+.intro-copy{min-width:0}
+.desk-figure{align-self:center;min-width:0;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 30px var(--shadow)}
+.desk-stage{position:relative;aspect-ratio:1.14;isolation:isolate;background:radial-gradient(at 45% 22%,#364d6c,#1a293b)}
+:root[data-theme="light"] .desk-stage{background:radial-gradient(at 45% 22%,#fbf2e0,#dac8ad)}
+.desk-stage picture,.desk-stage img,.desk-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.desk-stage img{object-fit:cover}
+.desk-stage .desk-poster-light,:root[data-theme="light"] .desk-stage .desk-poster-dark{display:none}
+:root[data-theme="light"] .desk-stage .desk-poster-light{display:block}
+.desk-stage[data-ready="true"] img{opacity:0}
+.desk-stage canvas{opacity:0;pointer-events:none}
+.desk-stage[data-ready="true"] canvas{opacity:1}
+.desk-figure figcaption{padding:.55rem .78rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.76rem}
+.desk-figure figcaption strong{color:var(--text);font-weight:650}
+@media(min-width:1100px){.intro-with-desk{grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr);align-items:center}.intro-with-desk h1{font-size:clamp(2.65rem,4vw,3.8rem)}}
+@media(max-width:1099px){.desk-figure{width:min(100%,30rem)}}
+</style>
 </head>
 <body>
   <canvas id="portfolio-background" aria-hidden="true"></canvas>
@@ -125,13 +143,22 @@ html:not([data-theme="light"]){background:#080a0d}
       <nav class="tabs" aria-label="Secciones del portafolio"><a href="#sobre-mi" data-tab="sobre-mi" aria-current="page">Sobre mí</a><a href="#resumen" data-tab="resumen">Resumen</a><a href="#proyectos" data-tab="proyectos">Portafolio</a></nav>
       <main id="contenido" tabindex="0" aria-label="Contenido desplazable del portafolio">
         <div data-page="sobre-mi" id="sobre-mi">
-          <section class="intro wrap">
+          <section class="intro wrap intro-with-desk"><div class="intro-copy">
             <p class="eyebrow">Portafolio personal</p><h1>Hola, soy Jack<span>.</span></h1>
             <p class="lead">Me gusta hacer que los datos sirvan para algo.</p>
             <p>Lo que más disfruto de un proyecto es ver cómo algo que empieza en una tabla termina en una herramienta que alguien puede usar. En SIGEA, por ejemplo, no bastaba con entrenar un modelo que priorizara correos: también había que mostrar cuándo convenía que una persona los revisara.</p>
             <p>Estudio Ciencia de Datos e Inteligencia Artificial en SENATI e Ingeniería de Software en la UTP. Me gusta combinar las dos carreras para seguir el problema de principio a fin: entender los datos, probar una solución y construir la interfaz donde se usa.</p>
             <div class="intro-actions"><a class="button" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a><a class="quiet" href="#resumen">Ver formación</a></div>
-          </section>
+          </div>
+<figure class="desk-figure" aria-labelledby="desk-title">
+  <div class="desk-stage" data-developer-room>
+    <img class="desk-poster-dark" src="assets/developer-room-dark.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
+    <img class="desk-poster-light" src="assets/developer-room-light.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <figcaption id="desk-title"><strong>Mi escritorio en 3D</strong><span>Three.js</span></figcaption>
+</figure>
+</section>
           <section class="abilities wrap" aria-labelledby="focus-title"><p class="eyebrow">Áreas de trabajo</p><h2 id="focus-title">Lo que hago</h2>
             <div class="ability-grid">
               <article><span class="area-icon" aria-hidden="true">ML</span><div><h3>Machine learning</h3><p>NLP, regresión e interpretación de modelos.</p></div></article>
@@ -244,5 +271,17 @@ glass?.addEventListener('pointerleave', () => {
   glass.style.removeProperty('--glass-x');
   glass.style.removeProperty('--glass-y');
 }, { passive: true });
+</script>
+<script type="module">
+const desk = document.querySelector('[data-developer-room]');
+if (desk) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      import('./assets/developer-room-3d.js').catch(() => {});
+    }
+  }, { rootMargin:'120px' });
+  observer.observe(desk);
+}
 </script>
 </body></html>
