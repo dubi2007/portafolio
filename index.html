@@ -119,6 +119,14 @@ html:not([data-theme="light"]){background:#080a0d}
 @media(min-width:1100px){.intro-with-desk{grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr);align-items:center}.intro-with-desk h1{font-size:clamp(2.65rem,4vw,3.8rem)}}
 @media(max-width:1099px){.desk-figure{width:min(100%,30rem)}}
 </style>
+<style id="hobbies-gallery">
+.hobby-section{margin-block:clamp(2.4rem,5vw,4.5rem);padding-block-end:1.25rem}
+.hobby-section .hobby-description{max-width:64ch;line-height:1.55}
+.hobby-section figure{margin:1.25rem 0 0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#202223}
+.hobby-section figure img{display:block;width:100%;height:auto}
+.hobby-section figcaption{padding:.6rem .85rem;color:#f4f3ed;font-size:.8rem}
+.hobby-section figcaption a{color:inherit}
+</style>
 </head>
 <body>
   <canvas id="portfolio-background" aria-hidden="true"></canvas>
@@ -171,6 +179,15 @@ html:not([data-theme="light"]){background:#080a0d}
               <article><span class="area-icon" aria-hidden="true">BI</span><div><h3>Visualización y BI</h3><p>Tableros e indicadores para explicar resultados.</p></div></article>
               <article><span class="area-icon" aria-hidden="true">&lt;/&gt;</span><div><h3>Desarrollo de software</h3><p>Aplicaciones web, móviles e integración con APIs.</p></div></article>
             </div>
+          </section>
+          <section class="wrap hobby-section" aria-labelledby="hobbies-title">
+            <p class="eyebrow">Fuera del código</p>
+            <h2 id="hobbies-title">Cosas que me gustan</h2>
+            <p class="hobby-description">Una de mis series favoritas es <em>Phineas y Ferb</em>. Perry, el Agente P, es la mascota de mi perfil de GitHub.</p>
+            <figure>
+              <img src="assets/aficiones-phineas-ferb.webp" width="960" height="245" loading="lazy" decoding="async" alt="Tres escenas de Phineas y Ferb: el elenco, los hermanos levantando a Perry y los tres juntos">
+              <figcaption>Phineas y Ferb · <a href="assets/aficiones-phineas-ferb.webp">Ver imágenes en grande</a></figcaption>
+            </figure>
           </section>
         </div>
         <div data-page="resumen" id="resumen"><section class="wrap section" id="formacion" aria-labelledby="edu-title">
