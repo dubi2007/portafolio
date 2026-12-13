@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portafolio de Jack Inga: machine learning aplicado, ingeniería de datos y desarrollo de software.">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#152a27">
+<title>Jack Inga | Machine Learning y Datos</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap top-inner"><a href="#" class="wordmark"><span class="mark" aria-hidden="true">JI</span> Jack Inga</a><nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#perfil">Perfil</a><a href="#formacion">Educación</a></nav><a class="gh" href="https://github.com/dubi2007">GitHub <span aria-hidden="true">↗</span></a></div></header>
+<main id="contenido">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+<div class="hero-copy"><p class="eyebrow"><span></span> Portafolio de ingeniería · Perú</p><h1 id="hero-title">Jack Inga<span>.</span></h1><p class="lead">Machine learning, datos<br class="desktop-br"> y software.</p><p class="intro">Desarrollo aplicaciones que recogen datos, flujos que los preparan y modelos que ayudan a interpretarlos.</p><div class="actions"><a class="primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↘</span></a><a class="secondary" href="#formacion">Ver formación</a></div></div>
+<div class="system" aria-label="Áreas de trabajo"><div class="system-head"><span>Áreas de trabajo</span><span>01 — 03</span></div>
+<article><span class="num">01</span><div><h2>Machine learning</h2><p>NLP, regresión e interpretabilidad</p></div></article>
+<article><span class="num">02</span><div><h2>Ingeniería de datos</h2><p>SQL, calidad, ELT y Data Warehouse</p></div></article>
+<article><span class="num">03</span><div><h2>Desarrollo de software</h2><p>Aplicaciones web, móviles y APIs</p></div></article></div>
+</div></section>
+<section class="wrap section" id="proyectos" aria-labelledby="projects-title">
+<div class="section-heading"><div><p class="eyebrow">01 / Portafolio</p><h2 id="projects-title">Proyectos seleccionados</h2></div><p>Qué problema aborda cada proyecto y cómo está construido.</p></div>
+<div class="filters" id="filtros" aria-label="Filtrar proyectos" hidden><button type="button" aria-pressed="true" data-filter="all">Todos</button><button type="button" aria-pressed="false" data-filter="ml">Machine learning</button><button type="button" aria-pressed="false" data-filter="data">Datos</button><button type="button" aria-pressed="false" data-filter="software">Software</button></div>
+<p id="resultados" class="sr" role="status"></p>
+<div class="project-grid"><article class="project feature" data-category="ml" id="sigea">
+  <figure><img src="assets/sigea-demo.svg" alt="Simulación de SIGEA analizando la prioridad de un correo" loading="lazy" width="1040" height="430"><figcaption>Simulación visual basada en el código</figcaption></figure>
+  <div class="project-copy"><p class="project-kicker"><span>01</span> NLP · INTERPRETABILIDAD</p><h3>SIGEA / BERT Brain Studio</h3><p>Explora cómo un modelo BERT decide qué correos requieren atención. La interfaz permite revisar probabilidades, tokens, mapas de atención y estados internos.</p>
+  
+  <ul class="tags" aria-label="Tecnologías"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>Streamlit</li></ul>
+  <details><summary>Cómo funciona</summary><p>El análisis empieza con el asunto y el cuerpo del mensaje. La app muestra la predicción y permite examinar las representaciones del modelo. La imagen ilustra el flujo: no contiene salidas de una inferencia real.</p></details>
+  <a class="repo-link" href="https://github.com/dubi2007/sigea" aria-label="Ver repositorio de SIGEA / BERT Brain Studio">Ver código <span aria-hidden="true">↗</span></a></div></article>
+<article class="project feature" data-category="ml" id="energia">
+  <figure><img src="assets/energy-price-demo.svg" alt="Simulación de Shiny con controles y curvas de consumo y gasto" loading="lazy" width="1040" height="430"><figcaption>Simulación visual basada en el código</figcaption></figure>
+  <div class="project-copy"><p class="project-kicker"><span>02</span> REGRESIÓN · SERIES TEMPORALES</p><h3>Energy Price Intelligence</h3><p>Analiza el mercado eléctrico de España. Combina un modelo Lasso para estimar precios y Random Forest para explorar consumo, con un simulador en Shiny.</p>
+  
+  <ul class="tags" aria-label="Tecnologías"><li>R</li><li>Shiny</li><li>Lasso</li><li>Random Forest</li></ul>
+  <details><summary>Cómo funciona</summary><p>El simulador permite cargar un historial de consumo y ajustar un escenario de temperatura y hábitos. La proyección combina el precio de mercado con el consumo estimado.</p></details>
+  <a class="repo-link" href="https://github.com/dubi2007/proyecto_r" aria-label="Ver repositorio de Energy Price Intelligence">Ver código <span aria-hidden="true">↗</span></a></div></article>
+<article class="project " data-category="data" id="globalcargo">
+  
+  <div class="project-copy"><p class="project-kicker"><span>03</span> ELT · BIGQUERY</p><h3>GlobalCargo</h3><p>Caso académico de ingeniería de datos. Separé la carga, la limpieza y el Data Warehouse en tres proyectos de BigQuery para detectar duplicados y rechazos antes de publicar.</p>
+  <div class="metrics"><span><b>960</b> envíos</span><span><b>11 385</b> lecturas</span><span><b>15</b> indicadores</span></div>
+  <ul class="tags" aria-label="Tecnologías"><li>SQL</li><li>BigQuery</li><li>Apps Script</li></ul>
+  <details><summary>Cómo funciona</summary><p>El caso usa datos sintéticos: 960 envíos y 11 385 lecturas válidas alimentan un tablero de 15 indicadores. El seguimiento del lote es automático; la actualización del BI se verificó de forma manual.</p></details>
+  </div></article>
+<article class="project " data-category="software" id="mpb">
+  
+  <div class="project-copy"><p class="project-kicker"><span>04</span> FULL STACK · FORMACIÓN</p><h3>MPB Consultoría</h3><p>Plataforma de cursos, libros y membresías con catálogo, panel de administración, autenticación y flujo de pagos.</p>
+  
+  <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>TypeScript</li><li>Supabase</li></ul>
+  
+  <a class="repo-link" href="https://github.com/dubi2007/mpb-consultoria-platform" aria-label="Ver repositorio de MPB Consultoría">Ver código <span aria-hidden="true">↗</span></a></div></article>
+<article class="project " data-category="software" id="fayn">
+  
+  <div class="project-copy"><p class="project-kicker"><span>05</span> WEB · PROYECTO PARA CLIENTE</p><h3>Faynshteyn Jurídico</h3><p>Sitio institucional bilingüe con directorio filtrable, páginas de especialidades y formulario de contacto.</p>
+  
+  <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
+  
+  <a class="repo-link" href="https://github.com/dubi2007/banca_abogados" aria-label="Ver repositorio de Faynshteyn Jurídico">Ver código <span aria-hidden="true">↗</span></a></div></article>
+<article class="project " data-category="software" id="notas">
+  
+  <div class="project-copy"><p class="project-kicker"><span>06</span> MÓVIL · AUTENTICACIÓN</p><h3>Notas App</h3><p>Aplicación móvil para consultar notas y autorizar sesiones web mediante un código QR.</p>
+  
+  <ul class="tags" aria-label="Tecnologías"><li>React Native</li><li>Expo</li><li>Supabase</li></ul>
+  
+  <a class="repo-link" href="https://github.com/dubi2007/notap-app" aria-label="Ver repositorio de Notas App">Ver código <span aria-hidden="true">↗</span></a></div></article></div></section>
+<section class="profile-band" id="perfil"><div class="wrap section profile-grid"><div><p class="eyebrow">02 / Perfil</p><h2>Del dato a la aplicación</h2><p class="body-copy">Me interesa diseñar soluciones que no se queden en el modelo: desde la validación y el almacenamiento hasta una interfaz donde se pueda entender el resultado.</p><a class="repo-link" href="https://github.com/dubi2007?tab=repositories">Explorar mis repositorios <span aria-hidden="true">↗</span></a></div>
+<div class="stack-list"><article><h3>Modelado y análisis</h3><p>Python, R, scikit-learn, PyTorch, Transformers, Streamlit y Shiny.</p></article><article><h3>Datos y bases de datos</h3><p>SQL, BigQuery, PostgreSQL, MySQL, SQL Server, Power BI y Power Query.</p></article><article><h3>Desarrollo web y móvil</h3><p>TypeScript, React, Next.js, React Native, Node.js y Supabase.</p></article></div>
+</div></section>
+<section class="wrap section" id="formacion" aria-labelledby="edu-title"><div class="section-heading"><div><p class="eyebrow">03 / Formación</p><h2 id="edu-title">Educación</h2></div><p>Dos programas en curso que conectan software, datos e inteligencia artificial.</p></div>
+<div class="edu-grid"><article><p class="eyebrow">UTP · En curso</p><h3>Ingeniería de Software</h3><p>Universidad Tecnológica del Perú</p></article><article><p class="eyebrow">SENATI · En curso</p><h3>Ingeniería de Ciencia de Datos e Inteligencia Artificial</h3><p>SENATI</p></article></div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><strong>Jack Inga</strong><p>Portafolio de machine learning, datos y software.</p></div><a href="https://github.com/dubi2007">Ver perfil de GitHub <span aria-hidden="true">↗</span></a></div></footer>
+</body></html>
