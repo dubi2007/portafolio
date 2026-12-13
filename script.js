@@ -1,17 +1,47 @@
 (() => {
+  const links = [...document.querySelectorAll('[data-tab]')];
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const sectionToPage = {'sobre-mi':'sobre-mi', resumen:'resumen', formacion:'resumen', perfil:'resumen', proyectos:'proyectos'};
+  function showPage() {
+    const anchor = location.hash.slice(1);
+    const target = anchor ? document.getElementById(anchor) : null;
+    const key = sectionToPage[anchor] || (target?.closest('[data-page]')?.dataset.page) || 'sobre-mi';
+    for (const page of pages) page.hidden = page.dataset.page !== key;
+    for (const link of links) {
+      if (link.dataset.tab === key) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    if (anchor && anchor !== key) target?.scrollIntoView();
+  }
+  addEventListener('hashchange', showPage);
+  showPage();
   const filters = document.querySelector('#filtros');
   const status = document.querySelector('#resultados');
   const cards = [...document.querySelectorAll('[data-category]')];
   const buttons = [...filters.querySelectorAll('button[data-filter]')];
   filters.hidden = false;
   function filter(type) {
-    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === type));
-    let count = 0;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === type));
+    let shown = 0;
     for (const card of cards) {
       card.hidden = type !== 'all' && card.dataset.category !== type;
-      if (!card.hidden) count++;
+      if (!card.hidden) shown++;
     }
-    status.textContent = count === 1 ? '1 proyecto visible' : count + ' proyectos visibles';
+    status.textContent = shown === 1 ? '1 proyecto visible' : shown + ' proyectos visibles';
   }
-  for (const button of buttons) button.addEventListener('click', () => filter(button.dataset.filter));
+  for (const b of buttons) b.addEventListener('click', () => filter(b.dataset.filter));
+  const theme = document.getElementById('tema');
+  let light = false;
+  try { light = localStorage.getItem('portafolio-tema') === 'light'; } catch {}
+  function applyTheme() {
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    theme.textContent = light ? 'Tema oscuro' : 'Tema claro';
+  }
+  applyTheme();
+  theme.hidden = false;
+  theme.addEventListener('click', () => {
+    light = !light;
+    applyTheme();
+    try { localStorage.setItem('portafolio-tema', light ? 'light' : 'dark'); } catch {}
+  });
 })();
