@@ -132,9 +132,7 @@ function init(canvas, container) {
   cyl(.14,.15,.23,0,1.81,-.025,skin,torso);
   const head=new Group();head.position.set(0,2.11,-.045);torso.add(head);
   egg(0,0,0,.381,.397,.341,skin,head);
-  egg(0,.15,.067,.402,.30,.338,hair,head);
-  egg(.23,.21,-.08,.245,.223,.236,0x674737,head).rotation.z=-.35;
-  egg(-.16,.23,.05,.246,.199,.287,hair,head).rotation.z=.24;
+  egg(0,.153,.065,.389,.281,.332,hair,head);
   egg(-.367,-.067,.014,.065,.081,.061,skin,head);egg(.367,-.067,.014,.065,.081,.061,skin,head);
   for(const k of [-1,1]){
     egg(k*.124,-.025,-.313,.055,.056,.023,0xfff6e9,head);
@@ -259,6 +257,7 @@ function init(canvas, container) {
       if(n>=170){pose();codeDisplay?.draw(170,false);setMode('idle');}
     }
   }
+  container.removeAttribute('disabled');
   button?.removeAttribute('hidden');
   button?.addEventListener('click',type);
   container.addEventListener('click',type);

@@ -58,14 +58,14 @@ html:not([data-theme="light"]){background:#080a0d}
 <style id="liquid-glass-panel">
 .window{
   --glass-x:16%;--glass-y:5%;
-  --glass-fill:rgba(15,21,31,.53);--glass-tint:rgba(101,152,213,.24);
-  --glass-rim:rgba(195,225,255,.66);--glass-sheen:rgba(177,212,255,.32);
+  --glass-fill:rgba(13,20,31,.43);--glass-tint:rgba(105,156,224,.31);
+  --glass-rim:rgba(216,235,255,.78);--glass-sheen:rgba(185,223,255,.49);--glass-lens:rgba(99,159,255,.25);
   --glass-side:rgba(13,19,28,.48);--glass-rail:rgba(60,79,105,.23);
   --glass-shadow:rgba(0,3,9,.60)
 }
 :root[data-theme="light"] .window{
-  --glass-fill:rgba(249,252,255,.66);--glass-tint:rgba(113,151,207,.24);
-  --glass-rim:rgba(255,255,255,.99);--glass-sheen:rgba(255,255,255,.87);
+  --glass-fill:rgba(249,252,255,.56);--glass-tint:rgba(110,151,215,.28);
+  --glass-rim:rgba(255,255,255,.99);--glass-sheen:rgba(255,255,255,.89);--glass-lens:rgba(85,135,215,.27);
   --glass-side:rgba(233,241,252,.48);--glass-rail:rgba(214,228,248,.56);
   --glass-shadow:rgba(41,65,103,.20)
 }
@@ -74,14 +74,16 @@ html:not([data-theme="light"]){background:#080a0d}
     background:radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-tint),transparent 61%),var(--glass-fill);
     -webkit-backdrop-filter:blur(6px) saturate(1.58);
     backdrop-filter:blur(6px) saturate(1.58);
-    border-color:var(--glass-rim);
+    border:2px solid var(--glass-rim);
     box-shadow:0 24px 70px var(--glass-shadow),inset 0 1px 1px var(--glass-rim),inset 0 -1px 2px var(--glass-sheen);
   }
   .window::after{
     content:"";position:absolute;z-index:4;inset:0;pointer-events:none;border-radius:inherit;
-    box-shadow:inset 0 0 0 1px var(--glass-sheen),inset 0 5px 12px -8px var(--glass-rim),inset 0 -7px 16px -13px var(--glass-rim);
-    background:radial-gradient(ellipse 55% 24% at var(--glass-x) 0%,var(--glass-sheen),transparent 75%) top/100% 5px no-repeat,
-               radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-sheen),transparent 62%) left/4px 100% no-repeat;
+    box-shadow:inset 0 0 0 1px var(--glass-sheen),inset 0 8px 17px -8px var(--glass-sheen),inset 0 -11px 26px -15px var(--glass-lens),inset 7px 0 16px -10px var(--glass-lens),inset -7px 0 16px -10px var(--glass-lens);
+    background:radial-gradient(ellipse 50% 90% at var(--glass-x) 0%,var(--glass-sheen),transparent 76%) top/100% 7px no-repeat,
+               radial-gradient(ellipse 38% 90% at var(--glass-x) 100%,var(--glass-lens),transparent 83%) bottom/100% 7px no-repeat,
+               radial-gradient(ellipse 180% 33% at 0 var(--glass-y),var(--glass-sheen),transparent 79%) left/7px 100% no-repeat,
+               radial-gradient(ellipse 180% 33% at 100% var(--glass-y),var(--glass-sheen),transparent 79%) right/7px 100% no-repeat;
   }
   .window .side{background:var(--glass-side)}
   .window .titlebar,.window .tabs{background:var(--glass-rail)}
@@ -99,7 +101,7 @@ html:not([data-theme="light"]){background:#080a0d}
 .intro-with-desk{display:grid;gap:clamp(1.15rem,3.2vw,2.4rem)}
 .intro-copy{min-width:0}
 .desk-figure{align-self:center;min-width:0;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 30px var(--shadow)}
-.desk-stage{position:relative;aspect-ratio:1.14;isolation:isolate;background:radial-gradient(at 45% 22%,#364d6c,#1a293b)}
+.desk-stage{position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:1.14;isolation:isolate;background:radial-gradient(at 45% 22%,#364d6c,#1a293b)}
 :root[data-theme="light"] .desk-stage{background:radial-gradient(at 45% 22%,#fbf2e0,#dac8ad)}
 .desk-stage picture,.desk-stage img,.desk-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .desk-stage img{object-fit:cover}
@@ -109,11 +111,11 @@ html:not([data-theme="light"]){background:#080a0d}
 .desk-stage canvas{opacity:0;pointer-events:none}
 .desk-stage[data-ready="true"] canvas{opacity:1}
 .desk-stage[data-ready="true"]{cursor:pointer}
-.desk-type{padding:.26rem .6rem;border:1px solid var(--line);border-radius:.44rem;background:var(--surface);color:var(--blue);font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
-.desk-type:is(:hover,:focus-visible){background:var(--bluedim);border-color:var(--blue)}
-.desk-type[hidden]{display:none}
-.desk-figure figcaption{padding:.55rem .78rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.76rem}
-.desk-figure figcaption strong{color:var(--text);font-weight:650}
+.desk-stage:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){
+  .desk-stage[data-room-state="greeting"] canvas{animation:desk-reveal .65s cubic-bezier(.2,.72,.28,1) both}
+  @keyframes desk-reveal{from{opacity:.4;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+}
 @media(min-width:1100px){.intro-with-desk{grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr);align-items:center}.intro-with-desk h1{font-size:clamp(2.65rem,4vw,3.8rem)}}
 @media(max-width:1099px){.desk-figure{width:min(100%,30rem)}}
 </style>
@@ -154,13 +156,12 @@ html:not([data-theme="light"]){background:#080a0d}
             <p>Estudio Ciencia de Datos e Inteligencia Artificial en SENATI e Ingeniería de Software en la UTP. Me gusta combinar las dos carreras para seguir el problema de principio a fin: entender los datos, probar una solución y construir la interfaz donde se usa.</p>
             <div class="intro-actions"><a class="button" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a><a class="quiet" href="#resumen">Ver formación</a></div>
           </div>
-<figure class="desk-figure" aria-labelledby="desk-title">
-  <div class="desk-stage" data-developer-room>
-    <img class="desk-poster-dark" src="assets/developer-room-dark.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
-    <img class="desk-poster-light" src="assets/developer-room-light.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
+<figure class="desk-figure" aria-label="Escena interactiva del escritorio">
+  <button type="button" class="desk-stage" data-developer-room aria-label="Programar en la escena 3D" title="Haz clic para programar" disabled>
+    <img class="desk-poster-dark" src="assets/developer-room-clean-dark.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
+    <img class="desk-poster-light" src="assets/developer-room-clean-light.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
     <canvas aria-hidden="true"></canvas>
-  </div>
-  <figcaption id="desk-title"><strong>Mi escritorio en 3D</strong><button type="button" class="desk-type" data-room-type hidden>Programar</button></figcaption>
+  </button>
 </figure>
 </section>
           <section class="abilities wrap" aria-labelledby="focus-title"><p class="eyebrow">Áreas de trabajo</p><h2 id="focus-title">Lo que hago</h2>
@@ -282,7 +283,7 @@ if (desk) {
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) {
       observer.disconnect();
-      import('./assets/developer-room-character.js').catch(() => {});
+      import('./assets/developer-room-clean.js').catch(() => {});
     }
   }, { rootMargin:'120px' });
   observer.observe(desk);
