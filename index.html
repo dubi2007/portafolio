@@ -55,6 +55,46 @@ html:not([data-theme="light"]){background:#080a0d}
 :root[data-theme="light"] #portfolio-background{display:none}
 .window{position:relative;z-index:1}
 </style>
+<style id="liquid-glass-panel">
+.window{
+  --glass-x:16%;--glass-y:5%;
+  --glass-fill:rgba(15,21,31,.66);--glass-tint:rgba(79,114,157,.15);
+  --glass-rim:rgba(189,220,255,.43);--glass-sheen:rgba(177,212,255,.17);
+  --glass-side:rgba(13,19,28,.48);--glass-rail:rgba(60,79,105,.23);
+  --glass-shadow:rgba(0,3,9,.60)
+}
+:root[data-theme="light"] .window{
+  --glass-fill:rgba(249,252,255,.74);--glass-tint:rgba(113,151,207,.16);
+  --glass-rim:rgba(255,255,255,.97);--glass-sheen:rgba(255,255,255,.7);
+  --glass-side:rgba(233,241,252,.48);--glass-rail:rgba(214,228,248,.56);
+  --glass-shadow:rgba(41,65,103,.20)
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .window{
+    background:radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-tint),transparent 61%),var(--glass-fill);
+    -webkit-backdrop-filter:blur(13px) saturate(1.38);
+    backdrop-filter:blur(13px) saturate(1.38);
+    border-color:var(--glass-rim);
+    box-shadow:0 24px 70px var(--glass-shadow),inset 0 1px 1px var(--glass-rim),inset 0 -1px 2px var(--glass-sheen);
+  }
+  .window::after{
+    content:"";position:absolute;z-index:4;inset:0;pointer-events:none;border-radius:inherit;
+    box-shadow:inset 1px 1px 1px var(--glass-sheen),inset -1px -1px 1px var(--glass-sheen);
+    background:radial-gradient(ellipse 55% 24% at var(--glass-x) 0%,var(--glass-sheen),transparent 75%) top/100% 3px no-repeat,
+               radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-sheen),transparent 62%) left/2px 100% no-repeat;
+  }
+  .window .side{background:var(--glass-side)}
+  .window .titlebar,.window .tabs{background:var(--glass-rail)}
+  @media(max-width:565px){
+    .window{-webkit-backdrop-filter:blur(9px) saturate(1.22);backdrop-filter:blur(9px) saturate(1.22)}
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  .window{background:var(--shell);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .window .side{background:var(--side)}
+  .window .titlebar,.window .tabs{background:var(--rail)}
+}
+</style>
 </head>
 <body>
   <canvas id="portfolio-background" aria-hidden="true"></canvas>
@@ -181,5 +221,28 @@ html:not([data-theme="light"]){background:#080a0d}
 if (matchMedia('(any-pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./assets/portfolio-background-3d.js').catch(() => {});
 }
+</script>
+<script type="module">
+const glass = document.querySelector('.window');
+const glassMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let glassFrame = 0;
+let glassX = 16, glassY = 5;
+glass?.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch' || glassMotion.matches) return;
+  const rect = glass.getBoundingClientRect();
+  glassX = 100 * (event.clientX - rect.left) / rect.width;
+  glassY = 100 * (event.clientY - rect.top) / rect.height;
+  if (!glassFrame) glassFrame = requestAnimationFrame(() => {
+    glass.style.setProperty('--glass-x', glassX.toFixed(1) + '%');
+    glass.style.setProperty('--glass-y', glassY.toFixed(1) + '%');
+    glassFrame = 0;
+  });
+}, { passive: true });
+glass?.addEventListener('pointerleave', () => {
+  if (glassFrame) cancelAnimationFrame(glassFrame);
+  glassFrame = 0;
+  glass.style.removeProperty('--glass-x');
+  glass.style.removeProperty('--glass-y');
+}, { passive: true });
 </script>
 </body></html>
