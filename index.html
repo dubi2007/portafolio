@@ -108,6 +108,10 @@ html:not([data-theme="light"]){background:#080a0d}
 .desk-stage[data-ready="true"] img{opacity:0}
 .desk-stage canvas{opacity:0;pointer-events:none}
 .desk-stage[data-ready="true"] canvas{opacity:1}
+.desk-stage[data-ready="true"]{cursor:pointer}
+.desk-type{padding:.26rem .6rem;border:1px solid var(--line);border-radius:.44rem;background:var(--surface);color:var(--blue);font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+.desk-type:is(:hover,:focus-visible){background:var(--bluedim);border-color:var(--blue)}
+.desk-type[hidden]{display:none}
 .desk-figure figcaption{padding:.55rem .78rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.76rem}
 .desk-figure figcaption strong{color:var(--text);font-weight:650}
 @media(min-width:1100px){.intro-with-desk{grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr);align-items:center}.intro-with-desk h1{font-size:clamp(2.65rem,4vw,3.8rem)}}
@@ -156,7 +160,7 @@ html:not([data-theme="light"]){background:#080a0d}
     <img class="desk-poster-light" src="assets/developer-room-light.webp" alt="Escena 3D de un escritorio: una persona frente a dos monitores, un tablero y plantas." width="750" height="658" decoding="async">
     <canvas aria-hidden="true"></canvas>
   </div>
-  <figcaption id="desk-title"><strong>Mi escritorio en 3D</strong><span>Three.js</span></figcaption>
+  <figcaption id="desk-title"><strong>Mi escritorio en 3D</strong><button type="button" class="desk-type" data-room-type hidden>Programar</button></figcaption>
 </figure>
 </section>
           <section class="abilities wrap" aria-labelledby="focus-title"><p class="eyebrow">Áreas de trabajo</p><h2 id="focus-title">Lo que hago</h2>
@@ -278,7 +282,7 @@ if (desk) {
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) {
       observer.disconnect();
-      import('./assets/developer-room-3d.js').catch(() => {});
+      import('./assets/developer-room-character.js').catch(() => {});
     }
   }, { rootMargin:'120px' });
   observer.observe(desk);
