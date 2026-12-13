@@ -19,13 +19,7 @@ body{display:flow-root}
 .side{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #contenido{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#4987b5 var(--rail)}
 #contenido:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-.project .software-preview{margin:0}.site-preview{min-height:158px;display:grid;grid-template-rows:auto 1fr;text-decoration:none;overflow:hidden}
-.preview-top{display:flex;justify-content:space-between;align-items:center;gap:.3rem;padding:.42rem .58rem;border-bottom:1px solid #ffffff33;font-size:.55rem;white-space:nowrap}
-.preview-top strong{font-size:.69rem}.preview-body{display:grid;align-content:center;justify-items:start;gap:.27rem;padding:.52rem .7rem .7rem}
-.preview-kicker{font-size:.55rem;letter-spacing:.055em;text-transform:uppercase}.preview-body>strong{font-size:clamp(1rem,2.05vw,1.42rem);line-height:1.03}.preview-cta{padding:.1rem .35rem;border-radius:4px;font-size:.58rem;font-weight:650;display:inline-block}
-.mpb-preview{color:#152f59;background:linear-gradient(125deg,#f6fbff,#dceaff)}.mpb-preview .preview-top{border-color:#99b4d1}.mpb-preview .preview-cta{color:#fff;background:#20559b}
-.legal-preview{color:#f5ebd9;background:linear-gradient(120deg,#1c242a,#35414a)}.legal-preview .preview-top,.legal-preview .preview-kicker{color:#ebd4aa}.legal-preview .preview-body>strong{font-family:Georgia,serif;font-weight:600}.legal-preview .preview-cta{color:#211a12;background:#dcc399}
-.site-preview:hover .preview-cta{text-decoration:underline}
+.project-site{margin:.5rem .65rem .2rem 0}
 @media(max-width:565px){.window{height:calc(100dvh - 1rem);min-height:0}.workspace{grid-template-rows:auto minmax(0,1fr)}.footer-row{padding-block:.55rem}}
 @media(max-height:470px) and (orientation:landscape){.window{height:calc(100dvh - 1rem);margin-block:.5rem}}
 </style>
@@ -91,29 +85,17 @@ body{display:flow-root}
   <details><summary>Cómo funciona</summary><p>El caso usa datos sintéticos: 960 envíos y 11 385 lecturas válidas alimentan un tablero de 15 indicadores. El seguimiento del lote es automático; la actualización del BI se verificó de forma manual.</p></details>
   </div></article>
 <article class="project " data-category="software" id="mpb">
-  <figure class="software-preview">
-    <a class="site-preview mpb-preview" href="https://github.com/dubi2007/mpb-consultoria-platform" aria-label="Ver el repositorio de MPB Consultoría">
-      <span class="preview-top"><strong>MPB Consultoría</strong><span>Cursos · Libros</span></span>
-      <span class="preview-body"><span class="preview-kicker">Consultoría y formación</span><strong>Estrategia<br>económica.</strong><span class="preview-cta">Explorar catálogo <span aria-hidden="true">↗</span></span></span>
-    </a><figcaption>Vista basada en el código de la portada de MPB.</figcaption>
-  </figure>
-  
   <div class="project-copy"><p class="project-kicker"><span>04</span> FULL STACK · FORMACIÓN</p><h3>MPB Consultoría</h3><p>Plataforma de cursos, libros y membresías con catálogo, panel de administración, autenticación y flujo de pagos.</p>
   
   <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>TypeScript</li><li>Supabase</li></ul>
+  <a class="button project-site" href="https://mpb-consultoria-platform-gh2u.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir sitio <span aria-hidden="true">↗</span></a>
   
   <a class="repo-link" href="https://github.com/dubi2007/mpb-consultoria-platform" aria-label="Ver repositorio de MPB Consultoría">Ver código <span aria-hidden="true">↗</span></a></div></article>
 <article class="project " data-category="software" id="fayn">
-  <figure class="software-preview">
-    <a class="site-preview legal-preview" href="https://www.faynshteynjuridico.com/" aria-label="Abrir el sitio de Faynshteyn Jurídico">
-      <span class="preview-top"><strong>Faynshteyn</strong><span>Áreas · Directorio</span></span>
-      <span class="preview-body"><span class="preview-kicker">Abogados &amp; Consultores</span><strong>Asesoría legal<br>para empresas</strong><span class="preview-cta">Abrir sitio <span aria-hidden="true">↗</span></span></span>
-    </a><figcaption>Vista basada en el código · enlace al sitio público.</figcaption>
-  </figure>
-  
   <div class="project-copy"><p class="project-kicker"><span>05</span> WEB · PROYECTO PARA CLIENTE</p><h3>Faynshteyn Jurídico</h3><p>Sitio institucional bilingüe con directorio filtrable, páginas de especialidades y formulario de contacto.</p>
   
   <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
+  <a class="button project-site" href="https://www.faynshteynjuridico.com/es" target="_blank" rel="noopener noreferrer">Abrir sitio <span aria-hidden="true">↗</span></a>
   
   <a class="repo-link" href="https://github.com/dubi2007/banca_abogados" aria-label="Ver repositorio de Faynshteyn Jurídico">Ver código <span aria-hidden="true">↗</span></a></div></article>
 <article class="project " data-category="software" id="notas">
