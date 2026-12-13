@@ -19,6 +19,10 @@ body{display:flow-root}
 .side{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #contenido{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#4987b5 var(--rail)}
 #contenido:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.mpb-website-preview,.fayn-live-preview{margin:0;padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+.mpb-website-preview>a{display:block;border-radius:.55rem;overflow:hidden}
+.mpb-website-preview img{width:100%;height:auto;display:block}
+.fayn-live-preview summary{cursor:pointer}
 .project-site{margin:.5rem .65rem .2rem 0}
 @media(max-width:565px){.window{height:calc(100dvh - 1rem);min-height:0}.workspace{grid-template-rows:auto minmax(0,1fr)}.footer-row{padding-block:.55rem}}
 @media(max-height:470px) and (orientation:landscape){.window{height:calc(100dvh - 1rem);margin-block:.5rem}}
@@ -85,6 +89,9 @@ body{display:flow-root}
   <details><summary>Cómo funciona</summary><p>El caso usa datos sintéticos: 960 envíos y 11 385 lecturas válidas alimentan un tablero de 15 indicadores. El seguimiento del lote es automático; la actualización del BI se verificó de forma manual.</p></details>
   </div></article>
 <article class="project " data-category="software" id="mpb">
+  <figure class="mpb-website-preview">
+    <a href="https://mpb-consultoria-platform-gh2u.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir el sitio de MPB Consultoría"><img src="assets/mpb-portada-real.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la página de inicio de MPB Consultoría"></a>
+  </figure>
   <div class="project-copy"><p class="project-kicker"><span>04</span> FULL STACK · FORMACIÓN</p><h3>MPB Consultoría</h3><p>Plataforma de cursos, libros y membresías con catálogo, panel de administración, autenticación y flujo de pagos.</p>
   
   <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>TypeScript</li><li>Supabase</li></ul>
@@ -92,13 +99,13 @@ body{display:flow-root}
   
   <a class="repo-link" href="https://github.com/dubi2007/mpb-consultoria-platform" aria-label="Ver repositorio de MPB Consultoría">Ver código <span aria-hidden="true">↗</span></a></div></article>
 <article class="project " data-category="software" id="fayn">
-  <div class="project-copy"><p class="project-kicker"><span>05</span> WEB · PROYECTO PARA CLIENTE</p><h3>Faynshteyn Jurídico</h3><p>Sitio institucional bilingüe con directorio filtrable, páginas de especialidades y formulario de contacto.</p>
-  
-  <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
   <details class="fayn-live-preview">
     <summary>Vista previa del sitio</summary>
     <iframe src="https://www.faynshteynjuridico.com/es" title="Vista previa de Faynshteyn Jurídico" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;height:clamp(18rem,52dvh,32rem);border:1px solid currentColor;border-radius:10px;margin-top:.75rem;background:#171719"></iframe>
   </details>
+  <div class="project-copy"><p class="project-kicker"><span>05</span> WEB · PROYECTO PARA CLIENTE</p><h3>Faynshteyn Jurídico</h3><p>Sitio institucional bilingüe con directorio filtrable, páginas de especialidades y formulario de contacto.</p>
+  
+  <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
   <a class="button project-site" href="https://www.faynshteynjuridico.com/es" target="_blank" rel="noopener noreferrer">Abrir sitio <span aria-hidden="true">↗</span></a>
   
   <a class="repo-link" href="https://github.com/dubi2007/banca_abogados" aria-label="Ver repositorio de Faynshteyn Jurídico">Ver código <span aria-hidden="true">↗</span></a></div></article>
