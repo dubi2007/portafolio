@@ -17,7 +17,7 @@ if (canvas && pointer.matches && !motion.matches) {
     camera.position.z = 1;
     const cursor = new Vector2(.5, .5);
     const goal = cursor.clone();
-    const uniforms = { uAspect: { value: 1 }, uCursor: { value: cursor }, uInfluence: { value: 0 } };
+    const uniforms = { uAspect: { value: 1 }, uCursor: { value: cursor }, uInfluence: { value: 0 }, uLight: { value: 0 } };
     const geometry = new PlaneGeometry(2, 2);
     const material = new ShaderMaterial({
       uniforms,
@@ -28,7 +28,7 @@ if (canvas && pointer.matches && !motion.matches) {
         void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
       fragmentShader: `
         varying vec2 vUv;
-        uniform float uAspect, uInfluence;
+        uniform float uAspect, uInfluence, uLight;
         uniform vec2 uCursor;
         float lineAt(vec2 point, float n) {
           vec2 coord = point * n;
@@ -56,14 +56,18 @@ if (canvas && pointer.matches && !motion.matches) {
           color += major*vec3(.025, .045, .069)*vignette;
           color += focus*vec3(.019, .041, .079);
           color += fine*focus*vec3(.065, .147, .224);
-          gl_FragColor = vec4(color, 1.);
+          vec3 paper = vec3(.91,.94,.98) + vec3(.025,.025,.018)*horizon;
+          vec3 ink = vec3(.18,.23,.30) + focus*.15;
+          vec3 lightColor = paper - ink*(.75*fine + .28*major);
+          lightColor -= focus*vec3(.021,.017,.010);
+          gl_FragColor = vec4(mix(color, lightColor, uLight), 1.);
         }`
     });
     scene.add(new Mesh(geometry, material));
     let frame = 0;
     let goalInfluence = 0;
     let contextLost = false;
-    const enabled = () => !document.hidden && !motion.matches && theme.dataset.theme !== 'light' && !contextLost;
+    const enabled = () => !document.hidden && !motion.matches && !contextLost;
     function queue(){
       if (!frame && enabled()) frame = requestAnimationFrame(render);
     }
@@ -72,6 +76,7 @@ if (canvas && pointer.matches && !motion.matches) {
       if (!enabled()) { delete canvas.dataset.ready; return; }
       cursor.lerp(goal, .20);
       uniforms.uInfluence.value += (goalInfluence - uniforms.uInfluence.value) * .16;
+      uniforms.uLight.value = theme.dataset.theme === 'light' ? 1 : 0;
       renderer.render(scene, camera);
       canvas.dataset.ready = 'true';
       if (cursor.distanceToSquared(goal) > .000002 || Math.abs(uniforms.uInfluence.value - goalInfluence) > .003) queue();

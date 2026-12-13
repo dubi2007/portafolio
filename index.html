@@ -52,36 +52,36 @@ html:not([data-theme="light"]){background:#080a0d}
 #portfolio-background{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;opacity:0}
 #portfolio-background[data-ready="true"]{opacity:1}
 :root:not([data-theme="light"]) body{background:radial-gradient(ellipse at 23% 15%,#14213088,transparent 45%),repeating-linear-gradient(12deg,transparent 0 33px,#1d273055 34px,transparent 35px 67px),repeating-linear-gradient(102deg,transparent 0 33px,#1d273055 34px,transparent 35px 67px),#080a0d}
-:root[data-theme="light"] #portfolio-background{display:none}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 23% 15%,#fff,transparent 60%),repeating-linear-gradient(12deg,transparent 0 33px,#65778762 34px,transparent 35px 67px),repeating-linear-gradient(102deg,transparent 0 33px,#65778762 34px,transparent 35px 67px),#e6edf6}
 .window{position:relative;z-index:1}
 </style>
 <style id="liquid-glass-panel">
 .window{
   --glass-x:16%;--glass-y:5%;
-  --glass-fill:rgba(15,21,31,.66);--glass-tint:rgba(79,114,157,.15);
-  --glass-rim:rgba(189,220,255,.43);--glass-sheen:rgba(177,212,255,.17);
+  --glass-fill:rgba(15,21,31,.53);--glass-tint:rgba(101,152,213,.24);
+  --glass-rim:rgba(195,225,255,.66);--glass-sheen:rgba(177,212,255,.32);
   --glass-side:rgba(13,19,28,.48);--glass-rail:rgba(60,79,105,.23);
   --glass-shadow:rgba(0,3,9,.60)
 }
 :root[data-theme="light"] .window{
-  --glass-fill:rgba(249,252,255,.74);--glass-tint:rgba(113,151,207,.16);
-  --glass-rim:rgba(255,255,255,.97);--glass-sheen:rgba(255,255,255,.7);
+  --glass-fill:rgba(249,252,255,.66);--glass-tint:rgba(113,151,207,.24);
+  --glass-rim:rgba(255,255,255,.99);--glass-sheen:rgba(255,255,255,.87);
   --glass-side:rgba(233,241,252,.48);--glass-rail:rgba(214,228,248,.56);
   --glass-shadow:rgba(41,65,103,.20)
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .window{
     background:radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-tint),transparent 61%),var(--glass-fill);
-    -webkit-backdrop-filter:blur(13px) saturate(1.38);
-    backdrop-filter:blur(13px) saturate(1.38);
+    -webkit-backdrop-filter:blur(6px) saturate(1.58);
+    backdrop-filter:blur(6px) saturate(1.58);
     border-color:var(--glass-rim);
     box-shadow:0 24px 70px var(--glass-shadow),inset 0 1px 1px var(--glass-rim),inset 0 -1px 2px var(--glass-sheen);
   }
   .window::after{
     content:"";position:absolute;z-index:4;inset:0;pointer-events:none;border-radius:inherit;
-    box-shadow:inset 1px 1px 1px var(--glass-sheen),inset -1px -1px 1px var(--glass-sheen);
-    background:radial-gradient(ellipse 55% 24% at var(--glass-x) 0%,var(--glass-sheen),transparent 75%) top/100% 3px no-repeat,
-               radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-sheen),transparent 62%) left/2px 100% no-repeat;
+    box-shadow:inset 0 0 0 1px var(--glass-sheen),inset 0 5px 12px -8px var(--glass-rim),inset 0 -7px 16px -13px var(--glass-rim);
+    background:radial-gradient(ellipse 55% 24% at var(--glass-x) 0%,var(--glass-sheen),transparent 75%) top/100% 5px no-repeat,
+               radial-gradient(ellipse at var(--glass-x) var(--glass-y),var(--glass-sheen),transparent 62%) left/4px 100% no-repeat;
   }
   .window .side{background:var(--glass-side)}
   .window .titlebar,.window .tabs{background:var(--glass-rail)}
@@ -219,7 +219,7 @@ html:not([data-theme="light"]){background:#080a0d}
 </div>
 <script type="module">
 if (matchMedia('(any-pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  import('./assets/portfolio-background-3d.js').catch(() => {});
+  import('./assets/portfolio-background-3d-contrast.js').catch(() => {});
 }
 </script>
 <script type="module">
