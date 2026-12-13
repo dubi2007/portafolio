@@ -5,11 +5,29 @@
 <meta name="description" content="Portafolio de Jack Inga: machine learning aplicado, ingeniería de datos y desarrollo de software.">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#141517">
 <title>Jack Inga | Machine Learning y Datos</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site-9074efe.css"><script src="assets/site-9074efe.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site-9074efe.css"><script src="assets/site-panel-20261213.js" defer></script>
 <style id="compact-tabs">
 .tabs{width:max-content;max-width:100%;margin-inline-start:auto;justify-content:flex-start;border:1px solid var(--line);border-top:0;border-right:0;border-radius:0 0 0 13px;padding-inline:.55rem;overflow:hidden}
 .tabs a{flex:0 0 auto;padding-inline:clamp(.55rem,2vw,1.1rem)}
 @media(max-width:565px){.tabs{min-height:42px;padding-inline:.3rem}.tabs a{font-size:.8rem;padding-inline:.65rem}}
+</style>
+<style id="panel-scroll-previews">
+body{display:flow-root}
+.window{display:grid;grid-template-rows:auto minmax(0,1fr);height:min(860px,calc(100dvh - 2 * clamp(1.1rem,5vw,4rem)))}
+.workspace,.content{min-height:0}
+.content{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.side{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#contenido{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#4987b5 var(--rail)}
+#contenido:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.project .software-preview{margin:0}.site-preview{min-height:158px;display:grid;grid-template-rows:auto 1fr;text-decoration:none;overflow:hidden}
+.preview-top{display:flex;justify-content:space-between;align-items:center;gap:.3rem;padding:.42rem .58rem;border-bottom:1px solid #ffffff33;font-size:.55rem;white-space:nowrap}
+.preview-top strong{font-size:.69rem}.preview-body{display:grid;align-content:center;justify-items:start;gap:.27rem;padding:.52rem .7rem .7rem}
+.preview-kicker{font-size:.55rem;letter-spacing:.055em;text-transform:uppercase}.preview-body>strong{font-size:clamp(1rem,2.05vw,1.42rem);line-height:1.03}.preview-cta{padding:.1rem .35rem;border-radius:4px;font-size:.58rem;font-weight:650;display:inline-block}
+.mpb-preview{color:#152f59;background:linear-gradient(125deg,#f6fbff,#dceaff)}.mpb-preview .preview-top{border-color:#99b4d1}.mpb-preview .preview-cta{color:#fff;background:#20559b}
+.legal-preview{color:#f5ebd9;background:linear-gradient(120deg,#1c242a,#35414a)}.legal-preview .preview-top,.legal-preview .preview-kicker{color:#ebd4aa}.legal-preview .preview-body>strong{font-family:Georgia,serif;font-weight:600}.legal-preview .preview-cta{color:#211a12;background:#dcc399}
+.site-preview:hover .preview-cta{text-decoration:underline}
+@media(max-width:565px){.window{height:calc(100dvh - 1rem);min-height:0}.workspace{grid-template-rows:auto minmax(0,1fr)}.footer-row{padding-block:.55rem}}
+@media(max-height:470px) and (orientation:landscape){.window{height:calc(100dvh - 1rem);margin-block:.5rem}}
 </style>
 </head>
 <body>
@@ -25,7 +43,7 @@
     </aside>
     <div class="content">
       <nav class="tabs" aria-label="Secciones del portafolio"><a href="#sobre-mi" data-tab="sobre-mi" aria-current="page">Sobre mí</a><a href="#resumen" data-tab="resumen">Resumen</a><a href="#proyectos" data-tab="proyectos">Portafolio</a></nav>
-      <main id="contenido">
+      <main id="contenido" tabindex="0" aria-label="Contenido desplazable del portafolio">
         <div data-page="sobre-mi" id="sobre-mi">
           <section class="intro wrap">
             <p class="eyebrow">Portafolio personal</p><h1>Hola, soy Jack<span>.</span></h1>
@@ -73,6 +91,12 @@
   <details><summary>Cómo funciona</summary><p>El caso usa datos sintéticos: 960 envíos y 11 385 lecturas válidas alimentan un tablero de 15 indicadores. El seguimiento del lote es automático; la actualización del BI se verificó de forma manual.</p></details>
   </div></article>
 <article class="project " data-category="software" id="mpb">
+  <figure class="software-preview">
+    <a class="site-preview mpb-preview" href="https://github.com/dubi2007/mpb-consultoria-platform" aria-label="Ver el repositorio de MPB Consultoría">
+      <span class="preview-top"><strong>MPB Consultoría</strong><span>Cursos · Libros</span></span>
+      <span class="preview-body"><span class="preview-kicker">Consultoría y formación</span><strong>Estrategia<br>económica.</strong><span class="preview-cta">Explorar catálogo <span aria-hidden="true">↗</span></span></span>
+    </a><figcaption>Vista basada en el código de la portada de MPB.</figcaption>
+  </figure>
   
   <div class="project-copy"><p class="project-kicker"><span>04</span> FULL STACK · FORMACIÓN</p><h3>MPB Consultoría</h3><p>Plataforma de cursos, libros y membresías con catálogo, panel de administración, autenticación y flujo de pagos.</p>
   
@@ -80,6 +104,12 @@
   
   <a class="repo-link" href="https://github.com/dubi2007/mpb-consultoria-platform" aria-label="Ver repositorio de MPB Consultoría">Ver código <span aria-hidden="true">↗</span></a></div></article>
 <article class="project " data-category="software" id="fayn">
+  <figure class="software-preview">
+    <a class="site-preview legal-preview" href="https://www.faynshteynjuridico.com/" aria-label="Abrir el sitio de Faynshteyn Jurídico">
+      <span class="preview-top"><strong>Faynshteyn</strong><span>Áreas · Directorio</span></span>
+      <span class="preview-body"><span class="preview-kicker">Abogados &amp; Consultores</span><strong>Asesoría legal<br>para empresas</strong><span class="preview-cta">Abrir sitio <span aria-hidden="true">↗</span></span></span>
+    </a><figcaption>Vista basada en el código · enlace al sitio público.</figcaption>
+  </figure>
   
   <div class="project-copy"><p class="project-kicker"><span>05</span> WEB · PROYECTO PARA CLIENTE</p><h3>Faynshteyn Jurídico</h3><p>Sitio institucional bilingüe con directorio filtrable, páginas de especialidades y formulario de contacto.</p>
   
